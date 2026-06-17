@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenClaw Budget Tracker — AI-Driven Budget Advice</title>
+  <meta name="description" content="OpenClaw Budget Tracker gives people AI-driven budget advice on top of their financial data securely connected through Plaid." />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121a30;
+      --accent: #4f8cff;
+      --accent-2: #22d3a6;
+      --text: #e8edf7;
+      --muted: #9aa6c0;
+      --border: #25304d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 80% -10%, #1a2547 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    header {
+      padding: 80px 0 56px;
+      text-align: center;
+    }
+    .logo {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-weight: 700; font-size: 20px; letter-spacing: 0.3px;
+      margin-bottom: 36px;
+    }
+    .logo .mark {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center; font-size: 20px;
+    }
+    h1 {
+      font-size: clamp(34px, 6vw, 56px);
+      line-height: 1.1; font-weight: 800; letter-spacing: -1px;
+      margin-bottom: 20px;
+    }
+    h1 .grad {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .lede { font-size: clamp(17px, 2.4vw, 21px); color: var(--muted); max-width: 680px; margin: 0 auto; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--panel); border: 1px solid var(--border);
+      padding: 8px 16px; border-radius: 999px; font-size: 14px; color: var(--muted);
+      margin-bottom: 28px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); }
+
+    section { padding: 28px 0; }
+    h2 { font-size: 26px; margin-bottom: 16px; letter-spacing: -0.3px; }
+    p.body { color: var(--muted); font-size: 17px; margin-bottom: 14px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 8px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px;
+    }
+    .card h3 { font-size: 17px; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 15px; }
+    .card .icon { font-size: 24px; margin-bottom: 12px; display: block; }
+
+    .steps { counter-reset: step; display: grid; gap: 14px; margin-top: 8px; }
+    .step {
+      display: flex; gap: 16px; align-items: flex-start;
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px 20px;
+    }
+    .step::before {
+      counter-increment: step; content: counter(step);
+      flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06122b; font-weight: 800; display: grid; place-items: center;
+    }
+    .step h3 { font-size: 16px; margin-bottom: 4px; }
+    .step p { color: var(--muted); font-size: 15px; }
+
+    .privacy { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 26px; }
+    .privacy ul { list-style: none; display: grid; gap: 12px; }
+    .privacy li { display: flex; gap: 12px; color: var(--muted); font-size: 16px; }
+    .privacy li::before { content: "✓"; color: var(--accent-2); font-weight: 800; }
+
+    .plaid {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px 26px; margin-top: 8px;
+    }
+    .plaid strong { color: var(--text); }
+
+    footer { padding: 48px 0 64px; text-align: center; color: var(--muted); font-size: 14px; border-top: 1px solid var(--border); margin-top: 32px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    .contact { margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo"><span class="mark">🦞</span> OpenClaw</div>
+      <div class="badge"><span class="dot"></span> Securely powered by Plaid</div>
+      <h1>AI-driven budget advice on top of <span class="grad">your real financial data</span></h1>
+      <p class="lede">OpenClaw Budget Tracker connects to your bank accounts through Plaid and turns everyday transactions into clear, personalized, AI-generated budget guidance.</p>
+    </header>
+
+    <section>
+      <h2>What OpenClaw does</h2>
+      <p class="body">OpenClaw is a personal budgeting assistant. With a user's explicit permission, it links their financial accounts through Plaid and analyzes spending, income, and balances. An AI advisor then translates that data into practical, plain-language recommendations — where money is going, where to cut back, and how to stay on track toward savings goals.</p>
+      <p class="body">The goal is simple: give everyone the kind of proactive, personalized financial coaching that used to require a human advisor.</p>
+    </section>
+
+    <section>
+      <h2>Features</h2>
+      <div class="grid">
+        <div class="card"><span class="icon">🔗</span><h3>Secure account linking</h3><p>Connect checking, savings, and credit accounts in seconds through Plaid Link — credentials are never seen or stored by OpenClaw.</p></div>
+        <div class="card"><span class="icon">🤖</span><h3>AI budget advisor</h3><p>An AI model reviews your transactions and delivers tailored, easy-to-understand budgeting advice.</p></div>
+        <div class="card"><span class="icon">📊</span><h3>Spending insights</h3><p>Automatic categorization and trends show exactly where your money goes each month.</p></div>
+        <div class="card"><span class="icon">🎯</span><h3>Goal tracking</h3><p>Set savings and spending goals and get nudges that keep you accountable.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step"><div><h3>Connect your accounts</h3><p>Use Plaid Link to securely authorize read-only access to your financial accounts.</p></div></div>
+        <div class="step"><div><h3>OpenClaw analyzes your data</h3><p>Transactions, balances, and income are organized and categorized automatically.</p></div></div>
+        <div class="step"><div><h3>Get AI-driven advice</h3><p>Receive clear, personalized budget recommendations and ongoing coaching.</p></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>How we use Plaid</h2>
+      <div class="plaid">
+        <p class="body" style="margin:0;flex:1;min-width:260px;">OpenClaw uses Plaid to securely connect to users' bank and credit accounts. We request <strong>Transactions</strong>, <strong>Balances</strong>, and <strong>Account</strong> data on a read-only basis to power spending analysis and AI budget advice. OpenClaw never receives or stores user banking credentials.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Privacy &amp; security</h2>
+      <div class="privacy">
+        <ul>
+          <li>Bank credentials are handled entirely by Plaid and never touch OpenClaw's servers.</li>
+          <li>Account access is read-only — OpenClaw can never move or withdraw funds.</li>
+          <li>Financial data is used solely to provide budgeting insights to the account owner.</li>
+          <li>Users can disconnect their accounts and request data deletion at any time.</li>
+          <li>We do not sell user financial data to third parties.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <p>OpenClaw Budget Tracker — AI-driven budgeting, powered by Plaid.</p>
+      <p class="contact">Contact: <a href="mailto:jkieley@strboard.com">jkieley@strboard.com</a></p>
+      <p class="contact">This application uses Plaid to connect to financial institutions. Plaid is a registered trademark of Plaid Inc.</p>
+    </footer>
+  </div>
+</body>
+</html>
