@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f8cff"/>
+      <stop offset="1" stop-color="#22d3a6"/>
+    </linearGradient>
+    <linearGradient id="coin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#cfe0ff"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="16" stdDeviation="26" flood-color="#06122b" flood-opacity="0.30"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1024" height="1024" rx="224" fill="url(#bg)"/>
+
+  <!-- open pincer claw gripping the coin (opening to the right) -->
+  <g fill="#ffffff" filter="url(#soft)">
+    <path d="M788 350
+             C 600 286, 352 292, 268 432
+             C 236 486, 236 552, 268 606
+             C 352 746, 600 752, 788 688
+             C 712 636, 600 580, 532 552
+             C 500 539, 500 499, 532 486
+             C 600 458, 712 402, 788 350 Z"/>
+  </g>
+  <!-- pincer split detail -->
+  <g fill="none" stroke="#22d3a6" stroke-opacity="0.30" stroke-width="14" stroke-linecap="round">
+    <path d="M300 420 C 360 470, 360 568, 300 618"/>
+  </g>
+
+  <!-- budget coin held in the pincer mouth -->
+  <g filter="url(#soft)">
+    <circle cx="668" cy="519" r="116" fill="url(#coin)"/>
+    <circle cx="668" cy="519" r="116" fill="none" stroke="#2a9d7f" stroke-width="12" stroke-opacity="0.55"/>
+    <text x="668" y="578" font-family="Arial, Helvetica, sans-serif" font-size="148" font-weight="800"
+          fill="#2a59c8" text-anchor="middle">$</text>
+  </g>
+</svg>
